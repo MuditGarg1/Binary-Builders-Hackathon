@@ -53,8 +53,14 @@
 
 ---
 
-## Milestone 3: Database and Data Models
-- **Status:** Pending
+## Milestone 3: Database and Data Models (Mock PAN & Aadhaar Verification)
+- **Status:** In Progress
+- **Module Progress - Milestone 1 (Database Connection):** Completed
+  - Installed `mongoose` in `server/package.json`.
+  - Created reusable connection module [server/src/config/db.js](file:///c:/Users/mudit/OneDrive/Desktop/HCL-Hackathon/Binary-Builders-Hackathon/server/src/config/db.js) with `connectDB`, `disconnectDB`, and `getConnectionStatus`.
+  - Updated `server/src/server.js` to attempt connection on boot with resilient error handling.
+  - Updated `server/src/app.js` to report database connectivity in `/api/health`.
+  - Added unit and lifecycle tests in [server/tests/db.test.js](file:///c:/Users/mudit/OneDrive/Desktop/HCL-Hackathon/Binary-Builders-Hackathon/server/tests/db.test.js). All 6 test suites/cases passing.
 
 ---
 
