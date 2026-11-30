@@ -1,0 +1,21 @@
+{
+  "name": "binary-builders-bank-onboarding",
+  "version": "1.0.0",
+  "description": "AI-Powered Bank Account Onboarding Assistant",
+  "scripts": {
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "test:server": "npm test --prefix server",
+    "build:client": "npm run build --prefix client"
+  },
+  "keywords": [
+    "hackathon",
+    "banking",
+    "onboarding",
+    "react",
+    "node",
+    "ai"
+  ],
+  "author": "Binary Builders",
+  "license": "ISC"
+}
