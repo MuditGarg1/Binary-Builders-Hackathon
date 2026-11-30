@@ -1,0 +1,287 @@
+{
+  "brand": {
+    "name": "NavBharat Bank",
+    "subtitle": "Savings Account Onboarding Assistant",
+    "prototypeBadge": "Fictional Bank Prototype • Synthetic Data Only"
+  },
+  "nav": {
+    "skipToMain": "Skip to main application form",
+    "customerPortal": "Customer Application",
+    "employeePreview": "Employee Review Queue",
+    "language": "Language",
+    "textSize": "Text size",
+    "highContrast": "High contrast",
+    "readAloud": "Read guidance",
+    "stopReading": "Stop audio"
+  },
+  "banner": {
+    "title": "Prototype Notice: Use Synthetic Details Only",
+    "description": "Do not enter real PAN, Aadhaar, or personal banking records. This frontend demonstrates savings account onboarding fields, document image uploads, deterministic validation, and English/Hindi accessibility.",
+    "fillDemo": "Fill Synthetic Demo Data",
+    "clearForm": "Reset Form"
+  },
+  "steps": {
+    "personal": "Personal Details",
+    "identityAddress": "PAN, Aadhaar & Address",
+    "accountNominee": "Account & Nominee",
+    "documents": "Document Images",
+    "review": "Review & Submit",
+    "viewAll": "Show All Sections",
+    "viewSteps": "Step-by-Step View",
+    "stepOf": "Step {{current}} of {{total}}",
+    "next": "Continue",
+    "previous": "Back",
+    "completeness": "Application Readiness"
+  },
+  "sections": {
+    "personal": {
+      "title": "1. Applicant Personal Details",
+      "subtitle": "Enter applicant details exactly as shown on your supporting documents.",
+      "fullName": "Full Name (as per PAN / Aadhaar)",
+      "fullNamePlaceholder": "e.g., Aarav Rajendra Sharma",
+      "fullNameHint": "Include first, middle, and last name without salutations.",
+      "guardianName": "Father's / Mother's / Guardian's Full Name",
+      "guardianNamePlaceholder": "e.g., Rajendra Mohan Sharma",
+      "dob": "Date of Birth",
+      "dobHint": "Applicant must be 18 years or older for an individual savings account.",
+      "gender": "Gender",
+      "maritalStatus": "Marital Status",
+      "nationality": "Nationality",
+      "email": "Email Address",
+      "emailPlaceholder": "e.g., aarav.sharma@example.test",
+      "mobile": "Mobile Number",
+      "mobilePlaceholder": "10-digit mobile number (e.g., 9876543210)",
+      "alternatePhone": "Alternate Phone Number (Optional)",
+      "alternatePhonePlaceholder": "Optional 10-digit contact number"
+    },
+    "identityAddress": {
+      "title": "2. PAN, Aadhaar & Residential Address",
+      "subtitle": "Provide synthetic tax and identity reference numbers along with your current and permanent address.",
+      "panNumber": "PAN Number",
+      "panPlaceholder": "e.g., ABCDE1234F",
+      "panHint": "10-character alphanumeric format: 5 letters, 4 digits, 1 letter (synthetic format check only).",
+      "aadhaarNumber": "Aadhaar Number (Synthetic 12-Digit)",
+      "aadhaarPlaceholder": "e.g., 4912 8834 0019",
+      "aadhaarHint": "Enter 12 digits (or masked synthetic digits). Spaces are formatted automatically.",
+      "secondaryIdTitle": "Optional Supporting Document Details",
+      "secondaryIdType": "Supporting ID / Address Proof Type",
+      "secondaryIdNumber": "Supporting Document Number (Optional)",
+      "secondaryIdNumberPlaceholder": "e.g., Passport / Voter ID / Driving Licence No.",
+      "secondaryIdExpiry": "Document Expiry Date (If Applicable)",
+      "secondaryIdExpiryHint": "Required when submitting a Passport or Driving Licence to verify it has not expired.",
+      "currentAddressTitle": "Current / Correspondence Address",
+      "addressLine1": "Address Line 1 (Flat / House No., Building)",
+      "addressLine1Placeholder": "e.g., Flat 402, Lotus Residency",
+      "addressLine2": "Address Line 2 (Street, Locality, Landmark)",
+      "addressLine2Placeholder": "e.g., MG Road, Near Central Park",
+      "city": "City / Town / Village",
+      "cityPlaceholder": "e.g., Pune",
+      "district": "District",
+      "districtPlaceholder": "e.g., Pune",
+      "state": "State / Union Territory",
+      "pinCode": "PIN Code",
+      "pinCodePlaceholder": "6-digit PIN (e.g., 411001)",
+      "residenceType": "Residence Type",
+      "sameAsCurrent": "Permanent address is the same as current address",
+      "permanentAddressTitle": "Permanent Address"
+    },
+    "accountNominee": {
+      "title": "3. Savings Account Preferences, Occupation & Nominee",
+      "subtitle": "Choose your account variant, income profile, and optional beneficiary nominee.",
+      "accountType": "Savings Account Type",
+      "modeOfOperation": "Mode of Operation",
+      "preferredBranch": "Preferred Home Branch / City",
+      "preferredBranchPlaceholder": "e.g., Shivajinagar Branch, Pune",
+      "debitCard": "Request Physical Debit Card",
+      "netBanking": "Enable Internet & Mobile Banking",
+      "smsAlerts": "Enable SMS & Email Transaction Alerts",
+      "occupation": "Occupation Type",
+      "employerOrBusiness": "Employer / Business / Institution Name (Optional)",
+      "employerPlaceholder": "e.g., Horizon Tech Services Pvt Ltd",
+      "annualIncome": "Gross Annual Income Bracket",
+      "sourceOfFunds": "Primary Source of Funds",
+      "nomineeSection": "Nominee Details (Recommended)",
+      "addNominee": "Add a nominee for this savings account",
+      "nomineeName": "Nominee Full Name",
+      "nomineeNamePlaceholder": "e.g., Meera Aarav Sharma",
+      "nomineeRelation": "Relationship with Applicant",
+      "nomineeDob": "Nominee Date of Birth",
+      "nomineeSameAddress": "Nominee resides at my current address",
+      "nomineeAddress": "Nominee Full Address",
+      "nomineeAddressPlaceholder": "Enter complete postal address with PIN code"
+    },
+    "documents": {
+      "title": "4. Upload Document Images (PAN, Aadhaar & Photo)",
+      "subtitle": "Upload clear, readable synthetic images (PNG, JPEG, or WEBP up to 5 MB; PDF also accepted for address proof). Click any preview to zoom and verify readability.",
+      "loadSample": "Load Sample Synthetic Image",
+      "uploadPrompt": "Click to browse or drag & drop image here",
+      "acceptedFormats": "PNG, JPEG, WEBP (Max 5 MB)",
+      "acceptedFormatsWithPdf": "PNG, JPEG, WEBP or PDF (Max 5 MB)",
+      "replace": "Replace",
+      "remove": "Remove",
+      "zoom": "Inspect Image",
+      "closePreview": "Close Preview",
+      "uploaded": "Image Ready",
+      "missing": "Required",
+      "optional": "Optional",
+      "fileInfo": "{{size}} • {{dims}}",
+      "checklistTitle": "Document Readiness Checklist",
+      "panCard": {
+        "label": "PAN Card Image",
+        "desc": "Front image of synthetic PAN card showing Name, Date of Birth, and PAN number clearly."
+      },
+      "aadhaarFront": {
+        "label": "Aadhaar Card — Front Image",
+        "desc": "Front side showing photograph, full name, date of birth, and synthetic 12-digit Aadhaar number."
+      },
+      "aadhaarBack": {
+        "label": "Aadhaar Card — Back Image",
+        "desc": "Back side showing complete residential address and PIN code clearly."
+      },
+      "applicantPhoto": {
+        "label": "Passport-Size Applicant Photograph",
+        "desc": "Recent front-facing portrait photo on a light, plain background."
+      },
+      "signature": {
+        "label": "Applicant Signature Image",
+        "desc": "Clear dark-ink signature on a plain white paper background."
+      },
+      "addressProof": {
+        "label": "Additional Address Proof Image (Optional)",
+        "desc": "Upload if current address differs from Aadhaar back (e.g., Electricity Bill, Passport, Driving Licence)."
+      }
+    },
+    "review": {
+      "title": "5. Pre-Submission Check, Declarations & Review",
+      "subtitle": "Run deterministic readiness checks before submitting your application to a bank employee for review.",
+      "runPreCheck": "Run Readiness & Consistency Check",
+      "preCheckDone": "Checks completed — review findings below",
+      "issuesFound": "{{count}} item(s) need attention before submission",
+      "noIssues": "All mandatory fields and required document images look complete and consistent.",
+      "summaryTitle": "Application Summary",
+      "declarationsTitle": "Declarations & Consent",
+      "taxResident": "I confirm that I am a tax resident of India and all details entered are synthetic prototype inputs for this application.",
+      "termsAccepted": "I understand that final savings account approval rests with an authorised bank employee and no automatic account creation occurs here.",
+      "submitBtn": "Submit Application for Employee Review",
+      "resubmitBtn": "Resubmit Corrected Application",
+      "submittedTitle": "Application Submitted for Employee Review",
+      "submittedDesc": "Reference ID {{refId}} has been queued for human employee review. Open the Employee Review Queue tab above to inspect how a bank employee verifies your images and details.",
+      "goToEmployee": "Open Employee Review Queue",
+      "editApplication": "Edit Application Details"
+    }
+  },
+  "options": {
+    "select": "Select an option",
+    "gender": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Non-binary / Other",
+      "preferNot": "Prefer not to say"
+    },
+    "maritalStatus": {
+      "single": "Single",
+      "married": "Married",
+      "widowed": "Widowed",
+      "divorced": "Divorced"
+    },
+    "nationality": {
+      "indian": "Indian",
+      "other": "Other"
+    },
+    "residenceType": {
+      "owned": "Self / Family Owned",
+      "rented": "Rented",
+      "company": "Company Provided",
+      "hostel": "Student / Hostel"
+    },
+    "accountType": {
+      "regular": "Regular Individual Savings Account",
+      "bsbda": "Basic Savings Bank Deposit Account (BSBDA)",
+      "senior": "Senior Citizen Savings Account",
+      "youth": "Youth / Student Savings Account"
+    },
+    "modeOfOperation": {
+      "self": "Self Operated (Single)",
+      "either": "Either or Survivor"
+    },
+    "occupation": {
+      "salaried": "Salaried Employee",
+      "selfEmployed": "Self-Employed / Business",
+      "student": "Student",
+      "homemaker": "Homemaker",
+      "retired": "Retired",
+      "agriculture": "Agriculture / Farmer",
+      "other": "Other"
+    },
+    "income": {
+      "below250k": "Below ₹2,50,000",
+      "250kTo500k": "₹2,50,000 – ₹5,00,000",
+      "500kTo1m": "₹5,00,000 – ₹10,00,000",
+      "1mTo25m": "₹10,00,000 – ₹25,00,000",
+      "above25m": "Above ₹25,00,000"
+    },
+    "sourceOfFunds": {
+      "salary": "Salary",
+      "business": "Business / Professional Income",
+      "savings": "Personal Savings",
+      "family": "Family / Guardian Support",
+      "pension": "Pension",
+      "other": "Other"
+    },
+    "relation": {
+      "spouse": "Spouse",
+      "parent": "Parent",
+      "child": "Child",
+      "sibling": "Sibling",
+      "other": "Other Relative"
+    },
+    "secondaryIdType": {
+      "none": "None (Using Aadhaar & PAN only)",
+      "passport": "Passport",
+      "drivingLicence": "Driving Licence",
+      "voterId": "Voter ID Card",
+      "utilityBill": "Recent Utility Bill"
+    }
+  },
+  "statuses": {
+    "DRAFT": "Draft",
+    "INCOMPLETE": "Incomplete",
+    "SUBMITTED": "Submitted for Review",
+    "UNDER_REVIEW": "Under Employee Review",
+    "CORRECTION_REQUIRED": "Correction Required",
+    "APPROVED": "Approved (Simulated)",
+    "REJECTED": "Rejected (Simulated)"
+  },
+  "validation": {
+    "MISSING_FIELD": "Required field '{{field}}' is missing.",
+    "INVALID_EMAIL": "Enter a valid email address.",
+    "INVALID_MOBILE": "Enter a valid 10-digit Indian mobile number starting with 6–9.",
+    "UNDERAGE_APPLICANT": "Applicant appears under 18 years old. Select Youth Savings or verify Date of Birth.",
+    "INVALID_PAN_FORMAT": "PAN must follow the 10-character format ABCDE1234F (5 letters, 4 digits, 1 letter).",
+    "INVALID_AADHAAR_FORMAT": "Aadhaar number must contain exactly 12 digits.",
+    "INVALID_PIN_FORMAT": "PIN code must be a valid 6-digit Indian postal code (cannot start with 0).",
+    "MISSING_PAN_IMAGE": "PAN card image is required before submission.",
+    "MISSING_AADHAAR_FRONT": "Aadhaar card front image is required before submission.",
+    "MISSING_AADHAAR_BACK": "Aadhaar card back image is required before submission.",
+    "MISSING_PHOTO": "Passport-size applicant photograph image is required.",
+    "MISSING_SIGNATURE": "Applicant signature image is required.",
+    "DOCUMENT_EXPIRED": "The entered supporting document expiry date is in the past.",
+    "UNSUPPORTED_FORMAT": "Unsupported file type. Upload PNG, JPEG, or WEBP (PDF allowed for address proof).",
+    "FILE_TOO_LARGE": "File exceeds the 5 MB size limit. Upload a smaller image.",
+    "CONSENT_REQUIRED": "Please confirm both declarations before submitting."
+  },
+  "employee": {
+    "title": "Employee Onboarding Review Queue (Prototype)",
+    "subtitle": "Authorised employee preview: inspect applicant details, uploaded PAN & Aadhaar images, deterministic check codes, and record a simulated review decision.",
+    "emptyTitle": "No Submitted Application Yet",
+    "emptyDesc": "Complete and submit the Customer Application tab (or click 'Fill Synthetic Demo Data' and submit) to inspect it here.",
+    "backToForm": "Return to Customer Form",
+    "extractedPreview": "Simulated OCR / Deterministic Match Check",
+    "decisionNotes": "Employee Review Notes / Correction Reason",
+    "decisionNotesPlaceholder": "Enter clear guidance if requesting a correction, or notes for approval...",
+    "requestCorrection": "Request Customer Correction",
+    "approve": "Approve Application (Simulated)",
+    "reject": "Reject Application (Simulated)",
+    "employeeCorrectionAlert": "An employee requested corrections on your application:"
+  }
+}
