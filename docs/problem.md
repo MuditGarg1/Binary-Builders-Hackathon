@@ -67,11 +67,4 @@ OCR and an LLM can interpret varying document layouts and explain validated issu
 
 Use synthetic cases only. Record actual results and limitations separately. Synthetic tests demonstrate prototype behaviour, not real-world impact. With more time, seek authorised user research and anonymised operational metrics, including testing with people who use assistive technology.
 
-## 8. Open questions
 
-- Which document types and expiry rules will the fictional bank support?
-- Which OCR and LLM providers are available to the team?
-- What is the actual baseline review time and frequency of incomplete applications?
-- Which translated terms and assistive technologies can be verified during the hackathon?
-
-**Status:** Proposed problem framing. No user research, measured impact or completed implementation is asserted.
