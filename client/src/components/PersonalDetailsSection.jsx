@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { User } from 'lucide-react';
-import FormField, { getInputClassName } from './FormField';
+import FormField from './FormField';
+import { getInputClassName } from '../utils/inputStyles';
 import { translateIssue } from '../services/validationService';
 
 export default function PersonalDetailsSection({
