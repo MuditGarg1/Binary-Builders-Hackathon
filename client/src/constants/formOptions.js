@@ -121,4 +121,22 @@ export const QUICK_DEMO_APPLICANTS = [
       },
     },
   },
+  {
+    label: '🚨 Test Fraud Detection: Fake / Tampered Aadhaar (Drops Score to 24%)',
+    isFakeAadhaarDemo: true,
+    data: {
+      fullName: 'Amit Kumar Sharma',
+      dateOfBirth: '1975-01-01',
+      mobile: '9876543210',
+      email: 'amit.sharma@example.test',
+      panNumber: 'ABCDE1001A',
+      aadhaarNumber: '000000000000', // Dummy all zeros
+      address: {
+        street: '101, Demo Colony',
+        city: 'Kurukshetra',
+        state: 'Haryana',
+        postalCode: '136118',
+      },
+    },
+  },
 ];

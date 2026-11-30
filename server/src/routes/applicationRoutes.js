@@ -22,19 +22,26 @@ router.get('/identities', (req, res) => {
 });
 
 // 2. Real-time verification without saving
-router.post('/verify', (req, res) => {
-  const validationResults = validateApplication(req.body);
-  res.status(200).json({
-    status: 'ok',
-    validationResults,
-  });
+router.post('/verify', async (req, res) => {
+  try {
+    const validationResults = await validateApplication(req.body);
+    res.status(200).json({
+      status: 'ok',
+      validationResults,
+    });
+  } catch (err) {
+    res.status(500).json({
+      status: 'error',
+      message: err.message,
+    });
+  }
 });
 
 // 3. Submit application
 router.post('/submit', async (req, res) => {
   try {
     const payload = req.body;
-    const validationResults = validateApplication(payload);
+    const validationResults = await validateApplication(payload);
 
     const randomSuffix = String(Math.floor(1000 + Math.random() * 9000));
     const applicationId = payload.applicationId || `NB-SB-2026-${randomSuffix}`;

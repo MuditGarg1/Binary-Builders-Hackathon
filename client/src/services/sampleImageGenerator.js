@@ -1,4 +1,5 @@
-// Generates clean, crisp synthetic SVG data URLs for prototype demonstration
+// Generates clean synthetic SVG data URLs for prototype demonstration,
+// as well as simulated fake/tampered cards for negative testing.
 
 export function generateSyntheticSampleDoc(docKey, applicant = {}) {
   const name = (applicant.fullName || 'AMIT KUMAR SHARMA').toUpperCase();
@@ -96,6 +97,63 @@ export function generateSyntheticSampleDoc(docKey, applicant = {}) {
       extractedName: name,
       extractedDob: dob,
       extractedAddress: addressLine,
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Generate a simulated fake / tampered card for evaluation testing.
+ */
+export function generateFakeSampleDoc(docKey) {
+  if (docKey === 'aadhaarCard') {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+      <rect width="600" height="380" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="3" stroke-dasharray="10,6"/>
+      <rect x="0" y="0" width="600" height="48" rx="12" fill="#be123c"/>
+      <text x="20" y="32" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">FORGERY ALERT • TAMPERED / FAKE CARD SPECIMEN</text>
+      
+      <rect x="28" y="70" width="115" height="145" rx="8" fill="#ffe4e6" stroke="#f43f5e"/>
+      <text x="50" y="150" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9f1239">NO PHOTO</text>
+
+      <text x="165" y="100" font-family="sans-serif" font-size="13" font-weight="bold" fill="#881337">Mismatched Fake Name:</text>
+      <text x="165" y="125" font-family="sans-serif" font-size="18" font-weight="bold" fill="#9f1239">Unknown Bogus Identity</text>
+
+      <text x="165" y="165" font-family="sans-serif" font-size="13" font-weight="bold" fill="#881337">Fake Repeated Aadhaar Number:</text>
+      <rect x="165" y="180" width="380" height="45" rx="8" fill="#ffe4e6" stroke="#fda4af"/>
+      <text x="185" y="212" font-family="monospace" font-size="24" font-weight="bold" fill="#9f1239" letter-spacing="4">0000 0000 0000</text>
+
+      <rect x="28" y="260" width="544" height="90" rx="10" fill="#ffffff" stroke="#f43f5e"/>
+      <text x="45" y="295" font-family="sans-serif" font-size="14" font-weight="bold" fill="#e11d48">SECURITY CHECKS FAILED: Tampered Canvas Detected</text>
+      <text x="45" y="325" font-family="sans-serif" font-size="12" fill="#881337">AI Deepfake / Forgery Classifier Triggered: Match Score drops to &lt; 30%</text>
+    </svg>`;
+
+    return {
+      fileName: 'fake_tampered_aadhaar.svg',
+      fileType: 'image/svg+xml',
+      dataUrl: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
+      extractedNumber: '000000000000',
+      extractedName: 'Unknown Bogus Identity',
+      extractedDob: '1900-01-01',
+      extractedAddress: 'Fake Street, Bogus City',
+    };
+  }
+
+  if (docKey === 'panCard') {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+      <rect width="600" height="380" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="3" stroke-dasharray="10,6"/>
+      <rect x="0" y="0" width="600" height="48" rx="12" fill="#be123c"/>
+      <text x="20" y="32" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">FORGERY ALERT • FAKE PAN SPECIMEN</text>
+      <text x="28" y="120" font-family="sans-serif" font-size="14" fill="#881337">Invalid PAN Number: ABCDE0000A</text>
+      <text x="28" y="160" font-family="sans-serif" font-size="14" fill="#881337">Cardholder Name: Counterfeit Record</text>
+    </svg>`;
+    return {
+      fileName: 'fake_tampered_pan.svg',
+      fileType: 'image/svg+xml',
+      dataUrl: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
+      extractedNumber: 'ABCDE0000A',
+      extractedName: 'Counterfeit Record',
+      extractedDob: '1900-01-01',
     };
   }
 

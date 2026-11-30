@@ -1,5 +1,6 @@
 const path = require('path');
 const fs = require('fs');
+const { analyzeDocumentAuthenticity } = require('./documentAuthenticityService');
 
 const FIXTURE_PATH = path.join(__dirname, '..', '..', 'fixtures', 'mockIdentities.json');
 
@@ -34,11 +35,13 @@ function cleanDigits(str) {
 }
 
 /**
- * Validates a bank onboarding application against deterministic rules and synthetic registry.
+ * Validates a bank onboarding application against deterministic rules, synthetic registry,
+ * and AI / forensic document authenticity analysis.
+ *
  * @param {object} applicationData
- * @returns {object} validationResults
+ * @returns {Promise<object>} validationResults
  */
-function validateApplication(applicationData = {}) {
+async function validateApplication(applicationData = {}) {
   const issues = [];
   let score = 100;
 
@@ -168,11 +171,13 @@ function validateApplication(applicationData = {}) {
     score -= 10;
   }
 
-  // 5. Document Upload Check
-  const hasPanDoc = Boolean(panDoc && (panDoc.dataUrl || panDoc.fileName));
-  const hasAadhaarDoc = Boolean(aadhaarDoc && (aadhaarDoc.dataUrl || aadhaarDoc.fileName));
+  // 5. Document Authenticity & Forgery Analysis
+  const [panAnalysis, aadhaarAnalysis] = await Promise.all([
+    analyzeDocumentAuthenticity(panDoc, 'panCard', applicationData),
+    analyzeDocumentAuthenticity(aadhaarDoc, 'aadhaarCard', applicationData),
+  ]);
 
-  if (!hasPanDoc) {
+  if (panAnalysis.isMissing) {
     issues.push({
       field: 'documents.panCard',
       severity: 'error',
@@ -180,10 +185,19 @@ function validateApplication(applicationData = {}) {
       message: 'PAN card image upload is missing.',
       explanation: 'Please upload a clear image of your PAN card.',
     });
-    score -= 15;
+    score -= 20;
+  } else if (panAnalysis.isFake || panAnalysis.matchPercentage < 50) {
+    issues.push({
+      field: 'documents.panCard',
+      severity: 'error',
+      code: 'FAKE_PAN_DETECTED',
+      message: `PAN card failed authenticity verification (${panAnalysis.matchPercentage}% match). ${panAnalysis.reasons.join(' ')}`,
+      explanation: 'The uploaded PAN image was detected as fraudulent, tampered, or mismatched. Please upload a genuine, clear PAN card.',
+    });
+    score -= 40;
   }
 
-  if (!hasAadhaarDoc) {
+  if (aadhaarAnalysis.isMissing) {
     issues.push({
       field: 'documents.aadhaarCard',
       severity: 'error',
@@ -191,7 +205,16 @@ function validateApplication(applicationData = {}) {
       message: 'Aadhaar card image upload is missing.',
       explanation: 'Please upload a clear image of your Aadhaar card.',
     });
-    score -= 15;
+    score -= 20;
+  } else if (aadhaarAnalysis.isFake || aadhaarAnalysis.matchPercentage < 50) {
+    issues.push({
+      field: 'documents.aadhaarCard',
+      severity: 'error',
+      code: 'FAKE_AADHAAR_DETECTED',
+      message: `Aadhaar card failed authenticity verification (${aadhaarAnalysis.matchPercentage}% match). ${aadhaarAnalysis.reasons.join(' ')}`,
+      explanation: 'The uploaded Aadhaar card was detected as fraudulent, tampered, or mismatched. Please upload a genuine, clear Aadhaar card.',
+    });
+    score -= 40;
   }
 
   // 6. Cross-reference with Synthetic Registry
@@ -224,7 +247,8 @@ function validateApplication(applicationData = {}) {
     // Name comparison
     const normEnteredName = normalize(fullName);
     const normRegistryName = normalize(matchedByIdentity.fullName);
-    nameMatch = normEnteredName === normRegistryName ||
+    nameMatch =
+      normEnteredName === normRegistryName ||
       normRegistryName.includes(normEnteredName) ||
       normEnteredName.includes(normRegistryName);
 
@@ -263,15 +287,22 @@ function validateApplication(applicationData = {}) {
     score -= 5;
   }
 
-  // Ensure score bounded
-  const matchScore = Math.max(0, Math.min(100, score));
+  // Calculate final score: if any document is fake, cap total score at 30% max!
+  const anyDocFake = panAnalysis.isFake || aadhaarAnalysis.isFake;
+  if (anyDocFake) {
+    score = Math.min(score, 30);
+  }
+
+  const matchScore = Math.max(0, Math.min(100, Math.round(score)));
   const hasErrors = issues.some((i) => i.severity === 'error');
-  const isValid = !hasErrors && matchScore >= 70;
+  const isValid = !hasErrors && matchScore >= 70 && !anyDocFake;
 
   // AI Guidance summary
   let aiExplanation = '';
-  if (isValid) {
-    aiExplanation = 'All submitted information matches PAN and Aadhaar records perfectly. Ready for bank employee review and approval.';
+  if (anyDocFake) {
+    aiExplanation = `SECURITY ALERT: One or more uploaded identity documents failed fraud & authenticity checks. Aadhaar Match: ${aadhaarAnalysis.matchPercentage}%, PAN Match: ${panAnalysis.matchPercentage}%. Account approval is blocked.`;
+  } else if (isValid) {
+    aiExplanation = `All documents and details verified successfully! PAN Match: ${panAnalysis.matchPercentage}%, Aadhaar Match: ${aadhaarAnalysis.matchPercentage}%, Registry Match: 100%. Ready for approval.`;
   } else {
     const errorCount = issues.filter((i) => i.severity === 'error').length;
     aiExplanation = `Identified ${errorCount} issue(s) requiring attention: ${issues.map((i) => i.message).join(' ')}`;
@@ -284,6 +315,10 @@ function validateApplication(applicationData = {}) {
     nameMatch,
     dobMatch,
     matchScore,
+    documentAnalysis: {
+      pan: panAnalysis,
+      aadhaar: aadhaarAnalysis,
+    },
     issues,
     aiExplanation,
   };

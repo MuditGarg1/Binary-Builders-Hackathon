@@ -1,11 +1,12 @@
 import { useRef } from 'react';
 import {
   UploadCloud,
-  FileCheck2,
   Trash2,
   Sparkles,
   CreditCard,
   ShieldCheck,
+  ShieldAlert,
+  AlertTriangle,
   Eye,
 } from 'lucide-react';
 
@@ -19,6 +20,7 @@ export default function DocumentUploadCard({
   onRemove,
   hasError = false,
   errorMessage = '',
+  analysis = null, // { authenticityScore, matchPercentage, isFake, verdict, reasons }
 }) {
   const fileInputRef = useRef(null);
 
@@ -41,12 +43,14 @@ export default function DocumentUploadCard({
   };
 
   const hasDoc = Boolean(documentData && (documentData.dataUrl || documentData.fileName));
+  const isFake = analysis?.isFake;
+  const matchPct = analysis ? analysis.matchPercentage : null;
 
   return (
     <div
       className={`rounded-2xl border p-5 transition-all duration-200 ${
-        hasError
-          ? 'border-rose-300 bg-rose-50/40 shadow-xs'
+        isFake || hasError
+          ? 'border-rose-400 bg-rose-50/50 shadow-xs'
           : hasDoc
             ? 'border-blue-200 bg-blue-50/20 shadow-xs'
             : 'border-slate-200 bg-white hover:border-slate-300'
@@ -56,12 +60,14 @@ export default function DocumentUploadCard({
         <div className="flex items-center gap-2.5">
           <div
             className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-              hasDoc
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'bg-slate-100 text-slate-600'
+              isFake
+                ? 'bg-rose-600 text-white shadow-sm'
+                : hasDoc
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-600'
             }`}
           >
-            <CreditCard className="h-5 w-5" />
+            {isFake ? <ShieldAlert className="h-5 w-5" /> : <CreditCard className="h-5 w-5" />}
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-900">{title}</h3>
@@ -70,10 +76,19 @@ export default function DocumentUploadCard({
         </div>
 
         {hasDoc && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-            <ShieldCheck className="h-3 w-3" />
-            Uploaded
-          </span>
+          <div className="text-right">
+            {isFake ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-800">
+                <AlertTriangle className="h-3 w-3" />
+                FAKE / TAMPERED
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                <ShieldCheck className="h-3 w-3" />
+                Uploaded
+              </span>
+            )}
+          </div>
         )}
       </div>
 
@@ -85,7 +100,9 @@ export default function DocumentUploadCard({
               <img
                 src={documentData.dataUrl}
                 alt={title}
-                className="w-full max-h-52 object-contain bg-slate-950/20 transition group-hover:opacity-95"
+                className={`w-full max-h-52 object-contain transition group-hover:opacity-95 ${
+                  isFake ? 'border-2 border-rose-500 bg-rose-950/20' : 'bg-slate-950/20'
+                }`}
               />
               <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                 <a
@@ -99,6 +116,41 @@ export default function DocumentUploadCard({
                 </a>
               </div>
             </div>
+
+            {/* Authenticity Percentage Bar */}
+            {matchPct !== null && (
+              <div
+                className={`p-2.5 rounded-xl border text-xs ${
+                  isFake || matchPct < 40
+                    ? 'bg-rose-100/70 border-rose-300 text-rose-950'
+                    : matchPct < 70
+                      ? 'bg-amber-100/70 border-amber-300 text-amber-950'
+                      : 'bg-emerald-100/70 border-emerald-300 text-emerald-950'
+                }`}
+              >
+                <div className="flex items-center justify-between font-bold mb-1">
+                  <span>Authenticity & Match Score:</span>
+                  <span className="text-sm font-extrabold">{matchPct}%</span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-white/80">
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      isFake || matchPct < 40
+                        ? 'bg-rose-600'
+                        : matchPct < 70
+                          ? 'bg-amber-500'
+                          : 'bg-emerald-600'
+                    }`}
+                    style={{ width: `${matchPct}%` }}
+                  />
+                </div>
+                {analysis?.reasons?.length > 0 && (
+                  <p className="text-[11px] mt-1.5 opacity-90 leading-tight">
+                    {analysis.reasons[0]}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Extracted Information Chips */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">

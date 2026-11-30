@@ -200,28 +200,6 @@ npm run dev:client
 
 Then open **http://localhost:3000** in your browser and use the **Select Synthetic Demo Applicant** dropdown at the top for instant 1-click testing.
 
-### 4. Run Standalone AI Fake-Image Detector (Optional)
-
-```bash
-HF_TOKEN=<your_huggingface_token> node ai/fakeImageDetector.js <path-to-image>
-```
-
----
-
-## 🧪 Running Tests & Build
-
-```bash
-# Run backend Jest + Supertest suite
-npm run test:server
-
-# Run AI module unit tests (Node built-in test runner)
-node --test ai/fakeImageDetector.test.js
-
-# Build frontend for production
-npm run build:client
-```
-
----
 
 ## 📊 Implementation Status (Prototype Honesty Matrix)
 

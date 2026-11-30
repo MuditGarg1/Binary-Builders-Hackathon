@@ -353,7 +353,16 @@ export default function EmployeeReviewPreview({
                 <p className="text-xs font-bold text-slate-800 mb-2">Uploaded Identity Documents</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="rounded-xl border border-slate-200 p-3 bg-slate-50">
-                    <p className="text-xs font-semibold text-slate-700 mb-1.5">PAN Card</p>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <p className="text-xs font-semibold text-slate-700">PAN Card</p>
+                      {selectedApp.validationResults?.documentAnalysis?.pan && (
+                        <span className={`text-[11px] font-bold ${
+                          selectedApp.validationResults.documentAnalysis.pan.isFake ? 'text-rose-600' : 'text-emerald-700'
+                        }`}>
+                          {selectedApp.validationResults.documentAnalysis.pan.matchPercentage}% {selectedApp.validationResults.documentAnalysis.pan.isFake ? 'FAKE' : 'Authentic'}
+                        </span>
+                      )}
+                    </div>
                     {selectedApp.documents?.panCard?.dataUrl ? (
                       <img
                         src={selectedApp.documents.panCard.dataUrl}
@@ -366,7 +375,16 @@ export default function EmployeeReviewPreview({
                   </div>
 
                   <div className="rounded-xl border border-slate-200 p-3 bg-slate-50">
-                    <p className="text-xs font-semibold text-slate-700 mb-1.5">Aadhaar Card</p>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <p className="text-xs font-semibold text-slate-700">Aadhaar Card</p>
+                      {selectedApp.validationResults?.documentAnalysis?.aadhaar && (
+                        <span className={`text-[11px] font-bold ${
+                          selectedApp.validationResults.documentAnalysis.aadhaar.isFake ? 'text-rose-600' : 'text-emerald-700'
+                        }`}>
+                          {selectedApp.validationResults.documentAnalysis.aadhaar.matchPercentage}% {selectedApp.validationResults.documentAnalysis.aadhaar.isFake ? 'FAKE' : 'Authentic'}
+                        </span>
+                      )}
+                    </div>
                     {selectedApp.documents?.aadhaarCard?.dataUrl ? (
                       <img
                         src={selectedApp.documents.aadhaarCard.dataUrl}

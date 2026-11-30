@@ -23,7 +23,10 @@ import {
   computeCompleteness,
   formatAadhaarInput,
 } from './services/validationService';
-import { generateSyntheticSampleDoc } from './services/sampleImageGenerator';
+import {
+  generateSyntheticSampleDoc,
+  generateFakeSampleDoc,
+} from './services/sampleImageGenerator';
 
 export default function App() {
   const { t } = useTranslation();
@@ -103,11 +106,15 @@ export default function App() {
 
   // 1-Click Synthetic Demo Loader
   const handleLoadDemoApplicant = (demo) => {
+    let aadhaarDoc = generateSyntheticSampleDoc('aadhaarCard', demo.data);
+    if (demo.isFakeAadhaarDemo) {
+      aadhaarDoc = generateFakeSampleDoc('aadhaarCard');
+    }
     const updated = {
       ...demo.data,
       documents: {
         panCard: generateSyntheticSampleDoc('panCard', demo.data),
-        aadhaarCard: generateSyntheticSampleDoc('aadhaarCard', demo.data),
+        aadhaarCard: aadhaarDoc,
       },
     };
     setApplication(updated);
@@ -333,6 +340,7 @@ export default function App() {
                     onUpload={(doc) => handleDocumentUpload('panCard', doc)}
                     onGenerateSample={() => handleGenerateSampleDoc('panCard')}
                     onRemove={() => handleRemoveDoc('panCard')}
+                    analysis={serverValidation?.documentAnalysis?.pan}
                     hasError={Boolean(
                       showValidation && activeValidation.fieldErrors?.['documents.panCard']
                     )}
@@ -350,6 +358,7 @@ export default function App() {
                     onUpload={(doc) => handleDocumentUpload('aadhaarCard', doc)}
                     onGenerateSample={() => handleGenerateSampleDoc('aadhaarCard')}
                     onRemove={() => handleRemoveDoc('aadhaarCard')}
+                    analysis={serverValidation?.documentAnalysis?.aadhaar}
                     hasError={Boolean(
                       showValidation && activeValidation.fieldErrors?.['documents.aadhaarCard']
                     )}

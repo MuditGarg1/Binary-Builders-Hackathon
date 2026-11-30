@@ -95,6 +95,32 @@ describe('Applications & Verification API', () => {
     expect(res.body.application.status).toBe('UNDER_REVIEW');
   });
 
+  it('POST /api/applications/verify with fake/tampered Aadhaar should flag FAKE_AADHAAR_DETECTED and reduce score', async () => {
+    const fakeAadhaarApp = {
+      ...validSyntheticApplicant,
+      documents: {
+        ...validSyntheticApplicant.documents,
+        aadhaarCard: {
+          fileName: 'fake_tampered_aadhaar.png',
+          dataUrl: 'data:image/svg+xml;utf-8,<svg>FAKE_COUNTERFEIT_SAMPLE</svg>',
+          extractedNumber: '999988887777', // mismatched number
+        },
+      },
+    };
+    const res = await request(app)
+      .post('/api/applications/verify')
+      .send(fakeAadhaarApp);
+
+    expect(res.status).toBe(200);
+    expect(res.body.validationResults.isValid).toBe(false);
+    expect(res.body.validationResults.matchScore).toBeLessThan(40);
+    const fakeIssue = res.body.validationResults.issues.find(
+      (i) => i.code === 'FAKE_AADHAAR_DETECTED'
+    );
+    expect(fakeIssue).toBeDefined();
+    expect(res.body.validationResults.documentAnalysis.aadhaar.isFake).toBe(true);
+  });
+
   it('GET /api/applications and PATCH /api/applications/:id/decision should work', async () => {
     // 1. Submit
     const submitRes = await request(app)

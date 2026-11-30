@@ -26,13 +26,11 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-<<<<<<< HEAD
 // Applications API Routes
 app.use('/api/applications', applicationRoutes);
-=======
+
 // Document Verification & Information Matching Route
 app.use('/api/documents', documentRoutes);
->>>>>>> dd2954c (feat: add OCR extraction, personal info matching for PAN/ADHAr)
 
 // 404 Handler
 app.use((req, res) => {
