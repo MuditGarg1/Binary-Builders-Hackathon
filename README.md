@@ -1,358 +1,263 @@
-# AI-Powered Bank Account Onboarding Assistant
+<div align="center">
 
-**Domain:** Retail Banking — Individual Savings Account Onboarding  
-**Team:** Binary Builders
+# 🏦 NavBharat Bank — AI-Powered Bank Account Onboarding Assistant
 
-## 1. Team Members
+**Streamlining Retail Savings Account Onboarding with Deterministic Validation, Synthetic Document Pre-Checks, and Human-in-the-Loop Employee Review.**
 
-- Sumit Maurya
-- Mudit Garg
-- Bembade Tejas Baban
-- Prince Kumar
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Express](https://img.shields.io/badge/Express-4-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![i18next](https://img.shields.io/badge/i18n-EN_%2F_%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-26A69A?style=flat-square)](https://www.i18next.com/)
 
-## 2. Problem Statement
+**Team:** Binary Builders · **Domain:** Retail Banking (Individual Savings Accounts)
 
-Opening a bank account requires customers to submit personal information and supporting documents. Missing documents, unreadable uploads, inconsistent information and unclear requirements can delay applications and create repetitive manual work for bank employees.
+> *"AI assists, backend rules validate, customers are guided, and bank employees decide."*
 
-Customers who prefer regional languages may also encounter barriers when completing digital onboarding forms or understanding correction instructions.
+</div>
 
-**How might we help prospective savings account customers submit complete and consistent applications while reducing avoidable manual review and making onboarding seamless and transparent?**
+---
 
-### Core Users
+## 📌 Problem Statement
 
-- Prospective bank customers opening individual savings accounts.
-- Bank onboarding employees responsible for reviewing applications and requesting corrections.
+Opening an individual savings account often stalls due to missing documents, mismatched personal details across PAN and Aadhaar records, format errors, and unclear correction instructions. These avoidable errors frustrate prospective customers and create repetitive manual verification work for bank staff.
 
-### Focused Scope
+**How might we help prospective savings account customers submit complete and consistent applications while reducing avoidable manual review and keeping onboarding transparent?**
 
-The prototype focuses on document readiness, application completeness, correction guidance and employee review. It does not attempt to implement the entire banking or KYC lifecycle.
+---
 
-## 3. Evidence and Assumptions
+## ✨ Key Features
 
-| Classification | Statement |
-|---|---|
-| Given | The organisation and customers are fictional; only synthetic data may be used. |
-| Given | Onboarding may begin through a digital or assisted channel. |
-| Given | The prototype must include a meaningful AI-enabled capability. Simulated integrations are permitted if clearly identified. |
-| Researched | No independently verified sector-specific evidence has been collected for this README yet. Add source links and findings to `docs/problem.md` before submission. |
-| Assumption | The fictional bank offers individual savings accounts and requires personal details, PAN details and accepted identity/address proof. |
-| Assumption | The bank defines document requirements, supported formats and expiry rules where applicable. |
-| Assumption | English and Hindi are the initial supported interface languages. |
-| Hypothesis | Early detection of missing documents and inconsistencies reduces avoidable correction cycles and employee review time. |
-| Hypothesis | Multilingual guidance helps customers complete applications more independently. |
+### 👤 Customer Onboarding Portal (`client/`)
+- **Live Application Completeness Meter:** Tracks readiness in real time across personal details, PAN/Aadhaar numbers, permanent address, and required document uploads.
+- **Instant Client-Side Validation & Input Formatting:** Validates PAN (`ABCDE1234F`), 12-digit Aadhaar (auto-spaced `0000 0000 0000`), 10-digit Indian mobile numbers, email, and 6-digit PIN codes before submission.
+- **PAN & Aadhaar Document Cards:** Upload images (`PNG`, `JPG`, `SVG`) with instant preview, full-size viewer, and extracted field chips.
+- **1-Click Synthetic Demo Profiles & SVG Card Generator:** Select pre-configured synthetic applicants (including valid matches and deliberate name-mismatch scenarios) and dynamically generate crisp synthetic PAN and Aadhaar SVG cards matching the applicant's details.
+- **Real-Time Registry Pre-Check (`POST /api/applications/verify`):** Computes a match confidence score (`0–100%`), flags mismatches, and surfaces actionable correction guidance before final submission.
+- **Bilingual Foundation (`EN / हिन्दी`):** Configured with `i18next` and English/Hindi locale bundles (`en.json` & `hi.json`) plus `localStorage` preference persistence.
 
-Actual problem frequency, affected customer volumes and financial costs are not established. Validate these hypotheses through synthetic task-based tests during the hackathon and, with more time, through authorised user research and anonymised operational metrics. Do not present synthetic results as real banking evidence.
+### 🛡️ Bank Employee Review Portal (`EmployeeReviewPreview`)
+- **Live Review Queue:** Fetches submitted applications (`GET /api/applications`) with instant search (by Name, PAN, or Reference ID) and status filters (`ALL`, `UNDER_REVIEW`, `APPROVED`, `CORRECTION_REQUIRED`).
+- **Consistency Breakdown:** Displays at-a-glance status indicators for **PAN Match**, **Aadhaar Match**, **Name Match**, **DOB Match**, and overall **AI Match Score**.
+- **Side-by-Side Document Inspection:** View uploaded PAN and Aadhaar cards alongside applicant form data and flagged issues.
+- **Human-in-the-Loop Decisions (`PATCH /api/applications/:id/decision`):** Bank officers can **Approve & Open Account**, **Request Correction** (with custom notes), or **Reject Application**.
 
-## 4. Proposed Solution
+### 🤖 AI & Resilient Backend (`server/` + `ai/`)
+- **Synthetic Registry Cross-Referencing:** Deterministic validation engine cross-checks submitted details against `server/fixtures/mockIdentities.json` (50 synthetic profiles) and MongoDB registry schemas (`PanRegistry`, `AadhaarRegistry`).
+- **Zero-Config In-Memory Fallback:** Automatically falls back to an in-memory store if local MongoDB is offline—so the demo runs smoothly anywhere.
+- **Deepfake / Synthetic Image Detector (`ai/fakeImageDetector.js`):** Standalone Hugging Face Inference API module & CLI (`dima806/deepfake_vs_real_image_detection`) with cold-start retries and `FAKE` / `REAL` / `UNCERTAIN` manual-review routing.
 
-### Customer Portal
+---
 
-- Register or sign in and start a savings account application.
-- Enter personal information, PAN details and address information.
-- View a checklist of required documents.
-- Upload synthetic PAN, identity and address proof documents.
-- Receive feedback on missing information, unreadable documents and potential mismatches.
-- Correct application details or replace documents.
-- Track application status.
-- Select a preferred language (English or Hindi).
-
-### Bank Employee Dashboard
-
-- View submitted applications and completeness indicators.
-- Inspect uploaded synthetic documents and extracted fields.
-- Review flagged discrepancies and uncertain AI outputs.
-- Request corrections and record review notes.
-- Approve or reject the simulated onboarding application after human review.
-
-## 5. Sector Rules and Validation
-
-The following are prototype rules for a fictional bank, not a claim of compliance with actual banking regulations.
-
-| Check | Expected behaviour |
-|---|---|
-| Mandatory personal fields | Flag missing name, date of birth, contact or address details. |
-| PAN details | Check the configured PAN format; do not claim government verification. |
-| Required documents | Flag missing PAN or configured identity/address proof. |
-| File validation | Reject unsupported formats and oversized files. |
-| Document readability | Flag empty, failed or low-quality OCR results for correction or manual review. |
-| Expiry | Compare an extracted expiry date with the current date only when applicable to that document type. |
-| Information consistency | Compare relevant extracted fields against application details using deterministic rules. |
-| Uncertain extraction | Route uncertain or unavailable information to human review rather than treating it as verified. |
-| Final approval | Only an authorised employee may approve or reject an application. |
-
-## 6. AI Capability
-
-The proposed AI pipeline combines OCR, an LLM and deterministic backend validation.
-
-1. OCR extracts text from a synthetic document upload.
-2. The LLM identifies relevant fields and returns structured JSON, including unknown fields where extraction is uncertain.
-3. The backend validates the response schema and compares extracted fields with application data.
-4. The LLM explains confirmed validation issues in simple language and in the customer's preferred supported language.
-5. Employees review discrepancies and make final decisions.
-
-**Why AI?** Document layouts and wording vary. AI assists with interpreting unstructured text and generating understandable correction guidance. Mandatory requirements, format checks, expiry checks, status transitions and approval permissions remain deterministic.
-
-AI must not invent missing values, independently authenticate documents, determine regulatory compliance or approve accounts. If OCR or the AI service fails, the application remains pending correction or manual review. Uploaded document text is treated as untrusted data, not instructions to the model.
-
-At least one live AI capability must be demonstrated; mocked AI responses alone do not satisfy the intended AI requirement.
-
-## 7. Multilingual Support
-
-### Problem
-
-Customers unfamiliar with the default portal language may misunderstand document requirements, form labels and correction messages.
-
-### Proposed Implementation
-
-- Use `react-i18next` with English and Hindi JSON translation files for static labels, buttons, instructions and status messages.
-- Provide a language selector and retain the selected preference without clearing application data.
-- Pass the preferred language to the existing LLM when generating explanations of validated issues.
-- Preserve original validation codes, numerical values and application status independently of translated text.
-- Use predefined translated messages as a fallback for common errors if the AI service is unavailable.
-
-**Example:** A missing PAN document triggers a deterministic `MISSING_PAN` issue. The portal displays the corresponding explanation in English or Hindi without changing the underlying issue.
-
-Multilingual document OCR and additional regional languages are outside the initial scope. Translation accuracy must be checked before claiming support.
-
-## 8. Application Workflow
+## 🔄 Application Workflow & Architecture
 
 ```mermaid
 flowchart TD
-    A[Customer starts application] --> B[Select language]
-    B --> C[Enter details and upload synthetic documents]
-    C --> D[OCR and AI field extraction]
-    D --> E[Backend validation]
-    E --> F{Issues found or extraction uncertain?}
-    F -->|Yes| G[Multilingual correction guidance or manual review]
-    G --> C
-    F -->|No| H[Submit for employee review]
-    H --> I{Employee decision}
-    I -->|Correction required| G
-    I -->|Approve or reject| J[Update application status]
+    A["👤 Customer Portal<br/>Enter Details & Upload PAN/Aadhaar"] --> B["⚡ Client Validation<br/>Format & Completeness Check"]
+    B --> C["🔍 Pre-Check API<br/>POST /api/applications/verify"]
+    C --> D{"Issues or<br/>Mismatch Found?"}
+    D -- Yes --> E["⚠️ Flag Discrepancies<br/>Show Confidence & Guidance"]
+    E --> A
+    D -- No / Ready --> F["📨 Submit Application<br/>POST /api/applications/submit"]
+    F --> G["🗄️ MongoDB / In-Memory Store<br/>Status: UNDER_REVIEW"]
+    G --> H["🏦 Employee Review Portal<br/>Inspect Docs, Checks & Notes"]
+    H --> I{"Officer Decision"}
+    I -- Request Correction --> E
+    I -- Approve / Reject --> J["✅ Final Status Updated<br/>APPROVED / REJECTED"]
 ```
-
-An employee may also review uncertain or flagged applications directly. The correction loop is not a requirement to resolve every issue automatically.
-
-## 9. Technology Stack
-
-| Layer | Proposed technology |
-|---|---|
-| Frontend | React.js, Tailwind CSS |
-| Backend/API | Node.js, Express.js |
-| Database | MongoDB |
-| Authentication | JWT and role-based access control |
-| Uploads | Multer |
-| OCR | Tesseract.js or a configured OCR service |
-| AI | Configured LLM API |
-| Internationalisation | i18next, react-i18next |
-| Testing | Jest, Supertest |
-| Delivery | Git, GitHub, local demonstration |
-
-## 10. Architecture
 
 ```mermaid
 flowchart LR
-    C[Customer portal] --> API[Express REST API]
-    E[Employee dashboard] --> API
-    API --> AUTH[Authentication and role checks]
-    API --> DB[(MongoDB)]
-    API --> OCR[OCR service]
-    OCR --> AI[LLM field extraction]
-    AI --> V[Deterministic validation]
-    V --> API
-    API --> L[LLM correction explanations]
-    L --> API
+    UI["React 19 + Tailwind v4<br/>(Vite :3000)"] -- "/api proxy" --> API["Express REST API<br/>(Node :5000)"]
+    API --> VAL["Validation Engine<br/>(Deterministic + Mock Registry)"]
+    API --> DB[("MongoDB /<br/>In-Memory Fallback")]
+    AI["ai/fakeImageDetector.js<br/>(Hugging Face Inference API)"] -. "Standalone Module / CLI" .-> HF["Deepfake Detection Model"]
 ```
 
-Language switching runs in the frontend. AI credentials remain on the backend. The database stores synthetic customer records, application status, extracted fields, validation issues and employee review history.
+---
 
-## 11. Proposed Repository Structure
+## 🛠️ Tech Stack
+
+| Layer | Technologies Used |
+|---|---|
+| **Frontend** | React 19, Vite 8, Tailwind CSS v4, Lucide React, `i18next`, `react-i18next` |
+| **Backend / API** | Node.js, Express 4, Multer, CORS, `dotenv` |
+| **Database & Models** | MongoDB, Mongoose 9 (`Application`, `MockIdentity`, `PanRegistry`, `AadhaarRegistry`) + In-Memory Map Fallback |
+| **AI & OCR Modules** | Tesseract.js OCR, `@huggingface/inference`, `string-similarity` (`server/src/modules/document-verification/`) & `ai/fakeImageDetector.js` |
+| **Testing** | Jest & Supertest (`server/tests/`), Node `node:test` (`ai/fakeImageDetector.test.js`) |
+
+---
+
+## 📂 Repository Structure
 
 ```text
-bank-onboarding-assistant/
-├── client/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── locales/
-│       │   ├── en.json
-│       │   └── hi.json
-│       ├── services/
-│       └── App.jsx
-├── server/
+Binary-Builders-Hackathon/
+├── client/                          # React + Vite + Tailwind CSS v4 frontend
 │   ├── src/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
+│   │   ├── components/
+│   │   │   ├── Header.jsx           # Brand, API health indicator, EN/HI toggle, portal switcher
+│   │   │   ├── DocumentUploadCard.jsx   # PAN/Aadhaar upload, preview & synthetic card trigger
+│   │   │   └── EmployeeReviewPreview.jsx # Officer review queue, filters, docs & decision actions
+│   │   ├── constants/
+│   │   │   └── formOptions.js       # Initial state, Indian states list & quick demo profiles
+│   │   ├── locales/
+│   │   │   ├── en.json              # English translation dictionary
+│   │   │   └── hi.json              # Hindi translation dictionary
 │   │   ├── services/
-│   │   └── app.js
-│   ├── tests/
-│   └── .env.example
-├── fixtures/
-│   └── synthetic-documents/
-├── docs/
-│   ├── problem.md
-│   ├── design.md
-│   └── progress.md
-├── .gitignore
-├── package.json
+│   │   │   ├── validationService.js     # Client-side regex & completeness calculation
+│   │   │   └── sampleImageGenerator.js  # Dynamic SVG PAN & Aadhaar generator
+│   │   ├── App.jsx                  # Main customer onboarding workspace & API integration
+│   │   └── i18n.js                  # i18next configuration
+│   └── vite.config.js               # Dev server (:3000) & /api proxy to :5000
+├── server/                          # Express REST API & validation engine
+│   ├── src/
+│   │   ├── config/db.js             # MongoDB connection helper
+│   │   ├── models/                  # Mongoose schemas (Application, Pan/Aadhaar registries)
+│   │   ├── modules/
+│   │   │   └── document-verification/ # Multer upload, Tesseract OCR, HF & similarity validation
+│   │   ├── routes/applicationRoutes.js  # /api/applications endpoints + in-memory fallback
+│   │   ├── services/validationEngine.js # Deterministic checks + synthetic registry lookup
+│   │   ├── app.js                   # Express app setup & /api/health
+│   │   └── server.js                # Server entry point
+│   ├── fixtures/mockIdentities.json # 50 synthetic customer profiles
+│   ├── scripts/seedMockIdentities.js # MongoDB seeding script
+│   └── tests/                       # Jest + Supertest suites
+├── ai/                              # Standalone AI fake-image detection module & tests
+│   ├── fakeImageDetector.js
+│   └── fakeImageDetector.test.js
+├── docs/                            # Problem definition, design specs & progress log
+├── package.json                     # Root convenience scripts
 └── README.md
 ```
 
-## 12. Setup and Run
+---
+
+## 🔌 API Reference
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Returns API status and MongoDB connection state |
+| `GET` | `/api/applications/identities` | Returns sample synthetic identities for 1-click testing |
+| `POST` | `/api/applications/verify` | Runs deterministic + registry validation without saving |
+| `POST` | `/api/documents/verify` | Multipart image upload (`file`) with Tesseract OCR & AI document verification |
+| `POST` | `/api/applications/submit` | Validates, assigns `NB-SB-2026-XXXX` ID, and saves application |
+| `GET` | `/api/applications` | Lists all submitted applications for the Employee Portal |
+| `GET` | `/api/applications/:id` | Retrieves a single application by `applicationId` |
+| `PATCH` | `/api/applications/:id/decision` | Records employee decision (`APPROVED`, `REJECTED`, `CORRECTION_REQUIRED`, `UNDER_REVIEW`) |
+
+---
+
+## 🚀 Quick Start
 
 ### Prerequisites
+- **Node.js** (LTS v18+) and **npm**
+- **MongoDB** *(optional — the backend automatically falls back to an in-memory store if MongoDB is unavailable)*
 
-Node.js LTS, npm, Git, MongoDB and credentials for the selected AI provider.
-
-### Installation
-
-From the repository root:
+### 1. Clone & Install Dependencies
 
 ```bash
-cd client
-npm install
-cd ../server
-npm install
-cp .env.example .env
+git clone <your-repo-url>
+cd Binary-Builders-Hackathon
+
+# Install frontend and backend dependencies
+npm install --prefix client
+npm install --prefix server
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp` if needed.
+### 2. Configure Environment Variables
 
-### Environment Configuration
+```bash
+cp server/.env.example server/.env
+```
 
-Proposed `server/.env.example` (placeholders only):
-
+Default `server/.env` settings:
 ```dotenv
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/bank_onboarding_demo
-JWT_SECRET=replace_with_local_secret
-AI_API_KEY=replace_with_provider_key
-AI_MODEL=replace_with_model_name
+NODE_ENV=development
+CLIENT_URL=http://localhost:3000
+MONGODB_URI=mongodb://localhost:27017/bank_onboarding
 ```
 
-Configure local credentials and start MongoDB before launching the backend. Never commit the actual `.env` file.
+*(Optional)* Seed synthetic identities into MongoDB if running a local MongoDB instance:
+```bash
+npm run seed --prefix server
+```
 
-### Start the Application
+### 3. Run the Application
 
-From the repository root, in separate terminals:
+Open two terminals from the repository root:
 
 ```bash
-cd server
-npm run dev
+# Terminal 1 — Start Express backend (http://localhost:5000)
+npm run dev:server
 ```
 
 ```bash
-cd client
-npm run dev
+# Terminal 2 — Start React frontend (http://localhost:3000)
+npm run dev:client
 ```
 
-### Run Tests
+Then open **http://localhost:3000** in your browser and use the **Select Synthetic Demo Applicant** dropdown at the top for instant 1-click testing.
+
+### 4. Run Standalone AI Fake-Image Detector (Optional)
 
 ```bash
-cd server
-npm test
+HF_TOKEN=<your_huggingface_token> node ai/fakeImageDetector.js <path-to-image>
 ```
 
-## 13. Testing Strategy
+---
 
-Automate the core application flow using synthetic fixtures, including at least one negative case. Mock external services in repeatable unit/API tests and separately demonstrate the live AI integration.
+## 🧪 Running Tests & Build
 
-| Scenario | Expected result |
+```bash
+# Run backend Jest + Supertest suite
+npm run test:server
+
+# Run AI module unit tests (Node built-in test runner)
+node --test ai/fakeImageDetector.test.js
+
+# Build frontend for production
+npm run build:client
+```
+
+---
+
+## 📊 Implementation Status (Prototype Honesty Matrix)
+
+| Capability | Status | Details |
+|---|---|---|
+| Customer onboarding form & completeness meter | **Implemented** | React 19 + Tailwind v4 (`client/src/App.jsx`) |
+| PAN & Aadhaar upload + synthetic SVG generator | **Implemented** | Client `FileReader` preview & SVG generator (`sampleImageGenerator.js`) |
+| Deterministic + synthetic registry validation | **Implemented** | Client & server checks against 50 synthetic profiles (`validationEngine.js`) |
+| Employee review queue & approval workflow | **Implemented** | Search, filter, document inspection & `PATCH` decision persistence |
+| MongoDB persistence + in-memory fallback | **Implemented** | Mongoose models with automatic Map fallback when DB is offline |
+| AI deepfake / synthetic image detection | **Implemented (Standalone)** | `ai/fakeImageDetector.js` via Hugging Face API (not yet wired into upload route) |
+| Bilingual UI (`EN / हिन्दी`) | **Partial** | `i18next` switcher & full `en.json`/`hi.json` bundles exist; form labels still need `t()` wiring |
+| Live OCR extraction & LLM explanations | **Simulated / Planned** | Extracted card metadata comes from synthetic generator; explanations use deterministic templates |
+| Authentication & Role-Based Access Control | **Planned** | Portal tabs switch client-side for demo purposes without JWT login |
+
+---
+
+## 🔒 Security, Privacy & Disclaimers
+
+- **Synthetic Data Only:** This is an educational/hackathon prototype for a fictional bank (**NavBharat Bank**). **Never upload real PAN, Aadhaar, or personal banking records.**
+- **No Regulatory / KYC Claim:** Format and registry checks use local synthetic fixtures (`mockIdentities.json`) and do not connect to government APIs (UIDAI/NSDL) or create real bank accounts.
+- **Human Final Authority:** Automated checks assist with readiness and discrepancy detection; final approval decisions remain with the bank employee.
+
+---
+
+## 👥 Team — Binary Builders
+
+| Member | Repository |
 |---|---|
-| Complete consistent application | Submitted for employee review, not automatically approved. |
-| Missing mandatory document | Flagged as incomplete. |
-| Unsupported upload | Rejected safely. |
-| Name or PAN mismatch | Flagged for correction or review. |
-| Expired applicable document | Flagged by backend date rule. |
-| Unreadable document or AI timeout | Safe failure with correction or manual-review guidance. |
-| Malformed AI output | Rejected by schema validation. |
-| Customer attempts employee approval | Access denied. |
-| Language change | Interface changes without losing entered information. |
-| Translated feedback | Meaning and underlying validation result remain consistent. |
+| **Sumit Maurya** | Binary-Builders-Hackathon |
+| **Mudit Garg** | Binary-Builders-Hackathon |
+| **Bembade Tejas Baban** | Binary-Builders-Hackathon |
+| **Prince Kumar** | Binary-Builders-Hackathon |
 
-Record actual test results and distinguish automated tests from manual checks.
+---
 
-## 14. Success Metrics
-
-- Detection accuracy on labelled synthetic missing-document and mismatch cases.
-- Number of false flags and missed issues.
-- Time to identify and correct issues in a simulated manual versus assisted workflow.
-- Number of correction cycles in scripted scenarios.
-- Completion of the core application task using Hindi language option.
-
-These are evaluation measures, not achieved results. No improvement percentage is claimed before testing.
-
-## 15. Implementation Status
-
-| Feature | Status |
-|---|---|
-| Customer portal and authentication | Planned / unverified |
-| Application storage and tracking | Planned / unverified |
-| Synthetic document upload | Planned / unverified |
-| OCR and live LLM extraction | Planned / unverified |
-| Deterministic validation | Planned / unverified |
-| Employee dashboard and human approval | Planned / unverified |
-| English/Hindi interface and feedback | Planned / unverified |
-| Automated core-flow tests | Planned / unverified |
-
-### Simulated Components
-
-- Fictional bank, customers, employee accounts and onboarding requirements.
-- Synthetic identity, address and PAN documents.
-- Bank account approval outcome and any downstream account creation.
-- External banking, government identity verification and KYC integrations (not connected).
-
-Before submission, replace each status with Implemented, Simulated or Not Implemented as appropriate. Identify any mocked OCR, AI or translation components explicitly.
-
-## 16. Security and Privacy
-
-- Use synthetic data only; never upload real PAN, Aadhaar, bank records or personal information.
-- Keep secrets in local environment variables and provide `.env.example` with placeholders.
-- Validate uploads and restrict document access to authorised users.
-- Enforce role and ownership checks on backend endpoints.
-- Do not expose AI keys in frontend code or logs.
-- Treat uploaded text and AI responses as untrusted input.
-- Avoid logging document contents or credentials.
-
-## 17. Known Limitations
-
-- No real bank account creation, KYC verification, government database checks or regulatory compliance certification.
-- OCR and LLM extraction can be inaccurate, especially with poor-quality or handwritten documents.
-- Format and consistency checks cannot establish document authenticity.
-- English and Hindi are the proposed initial interface languages; multilingual OCR is not guaranteed.
-- Translation quality varies by provider.
-- No production security, scalability or performance claims are made.
-
-## 18. Documentation and Git Collaboration
-
-- `docs/problem.md`: focused problem, users, evidence sources, assumptions, hypotheses and validation plan.
-- `docs/design.md`: customer journey, architecture, data model, API design, AI responsibilities and failure handling.
-- `docs/progress.md`: milestone status, changes, tests, and tracking.
-- Each team member commits meaningful work using their own GitHub account.
-- Use feature branches and pull requests; preserve commit history and avoid force-pushing.
-- Create milestone tags according to the hackathon instructions after verifying the repository and tests.
-
-## 19. Hackathon MVP and Future Scope
-
-Prioritise one end-to-end savings account application, document extraction, deterministic checks, understandable correction feedback and employee review. Integrate English/Hindi switching into that journey rather than building separate unfinished modules.
-
-Future scope includes additional languages, voice-based assistance, broader document support, and authorised banking integrations.
-
-## 20. Project Principle
-
-**AI extracts. Backend rules validate. Customers are guided. Bank employees decide.**
-
-## 21. Pre-Submission Checklist
-
-- [ ] Verify team details and actual technology stack.
-- [ ] Confirm setup and test commands work from a clean clone.
-- [ ] Demonstrate a live AI capability and its failure handling.
-- [ ] Update implemented versus simulated functionality.
-- [ ] Add evidence sources or explicitly label unverified claims.
-- [ ] Complete `docs/problem.md` and `docs/design.md`.
-- [ ] Run automated core-flow tests including a negative case.
-- [ ] Test supported languages (English and Hindi).
-- [ ] Confirm synthetic data only and no committed secrets.
-- [ ] Verify individual team commits and required milestone tags.
+<div align="center">
+  <sub>Built by <strong>Binary Builders</strong> · Retail Banking Onboarding Prototype</sub>
+</div>
