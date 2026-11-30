@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
+const { getConnectionStatus } = require('./config/db');
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
     message: 'Bank Onboarding Assistant API is running',
+    database: getConnectionStatus(),
     timestamp: new Date().toISOString(),
   });
 });

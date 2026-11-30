@@ -53,8 +53,25 @@
 
 ---
 
-## Milestone 3: Database and Data Models
-- **Status:** Pending
+## Milestone 3: Database and Data Models (Mock PAN & Aadhaar Verification)
+- **Status:** In Progress
+- **Module Progress - Milestone 1 (Database Connection):** Completed
+  - Installed `mongoose` in `server/package.json`.
+  - Created reusable connection module `server/src/config/db.js` with `connectDB`, `disconnectDB`, and `getConnectionStatus`.
+  - Updated `server/src/server.js` to attempt connection on boot with resilient error handling.
+  - Updated `server/src/app.js` to report database connectivity in `/api/health`.
+  - Added unit and lifecycle tests in `server/tests/db.test.js`.
+- **Module Progress - Milestone 2 (Mongoose Schemas & Indexes):** Completed
+  - Created `MockIdentity` schema (`mock_identities` collection) with `identityId`, `fullName`, `dateOfBirth` (YYYY-MM-DD validator), structured `address`, and `isSynthetic`.
+  - Created `PanRegistry` schema (`pan_registry` collection) with unique indexed `panNumber` (`/^[A-Z]{5}[0-9]{4}[A-Z]$/` validation), `identityId`, `fullName`, `dateOfBirth`, and auto-uppercase.
+  - Created `AadhaarRegistry` schema (`aadhaar_registry` collection) with unique indexed `aadhaarNumber` (`/^\d{12}$/` 12-digit string validation), `identityId`, `fullName`, `dateOfBirth`, and structured `address`.
+  - Re-exported models through `server/src/models/index.js`.
+  - Added comprehensive schema validation unit tests in `server/tests/models.test.js`.
+- **Module Progress - Milestone 3 (Synthetic Fixtures & Idempotent Seed):** Completed
+  - Created 50 synthetic linked fixtures in `server/fixtures/mockIdentities.json` across diverse names, states, valid PANs, and 12-digit Aadhaar numbers.
+  - Built idempotent seed script in `server/scripts/seedMockIdentities.js` with bulk upsert operations preventing duplicate records on repeat execution.
+  - Added `"seed": "node scripts/seedMockIdentities.js"` command to `server/package.json`.
+  - Added fixture and seed integrity tests in `server/tests/seed.test.js`. All 19 tests in 4 suites pass.
 
 ---
 
