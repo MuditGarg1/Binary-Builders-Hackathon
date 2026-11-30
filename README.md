@@ -14,9 +14,9 @@
 
 Opening a bank account requires customers to submit personal information and supporting documents. Missing documents, unreadable uploads, inconsistent information and unclear requirements can delay applications and create repetitive manual work for bank employees.
 
-Customers who prefer regional languages or use assistive technology may also encounter barriers when completing digital onboarding forms or understanding correction instructions.
+Customers who prefer regional languages may also encounter barriers when completing digital onboarding forms or understanding correction instructions.
 
-**How might we help prospective savings account customers submit complete and consistent applications while reducing avoidable manual review and making onboarding more accessible?**
+**How might we help prospective savings account customers submit complete and consistent applications while reducing avoidable manual review and making onboarding seamless and transparent?**
 
 ### Core Users
 
@@ -39,7 +39,7 @@ The prototype focuses on document readiness, application completeness, correctio
 | Assumption | The bank defines document requirements, supported formats and expiry rules where applicable. |
 | Assumption | English and Hindi are the initial supported interface languages. |
 | Hypothesis | Early detection of missing documents and inconsistencies reduces avoidable correction cycles and employee review time. |
-| Hypothesis | Multilingual guidance and accessible controls help customers complete applications more independently. |
+| Hypothesis | Multilingual guidance helps customers complete applications more independently. |
 
 Actual problem frequency, affected customer volumes and financial costs are not established. Validate these hypotheses through synthetic task-based tests during the hackathon and, with more time, through authorised user research and anonymised operational metrics. Do not present synthetic results as real banking evidence.
 
@@ -54,7 +54,7 @@ Actual problem frequency, affected customer volumes and financial costs are not 
 - Receive feedback on missing information, unreadable documents and potential mismatches.
 - Correct application details or replace documents.
 - Track application status.
-- Select a preferred language and accessibility settings.
+- Select a preferred language (English or Hindi).
 
 ### Bank Employee Dashboard
 
@@ -114,37 +114,16 @@ Customers unfamiliar with the default portal language may misunderstand document
 
 Multilingual document OCR and additional regional languages are outside the initial scope. Translation accuracy must be checked before claiming support.
 
-## 8. Accessibility for Customers with Visual Impairments
-
-### Problem
-
-Customers who are blind or have low vision may struggle with unlabelled controls, visual-only feedback, small text and mouse-dependent navigation.
-
-### Proposed Implementation
-
-| Feature | Implementation |
-|---|---|
-| Screen-reader-friendly forms | Semantic HTML, associated labels, descriptive buttons and accessible error messages. |
-| Keyboard navigation | Native controls, logical focus order and visible focus indicators. |
-| Text-to-speech | Browser Web Speech API (`speechSynthesis`) to read instructions and correction messages on demand. |
-| Adjustable text size | Relative CSS font sizes and responsive layouts that accommodate enlargement. |
-| High-contrast mode | CSS theme with distinguishable text, controls and focus indicators. |
-| Accessible upload feedback | Labelled file inputs and live-region announcements for upload results and validation errors. |
-
-Text-to-speech supplements, rather than replaces, screen readers. Speech availability depends on browser and installed voices, particularly for Hindi. Accessibility settings do not require disclosure of a disability.
-
-Test the core customer journey using keyboard-only navigation, an available screen reader (NVDA or VoiceOver), and automated accessibility checks such as axe or Lighthouse. Full WCAG conformance is not claimed.
-
-## 9. Application Workflow
+## 8. Application Workflow
 
 ```mermaid
 flowchart TD
-    A[Customer starts application] --> B[Select language and accessibility preferences]
+    A[Customer starts application] --> B[Select language]
     B --> C[Enter details and upload synthetic documents]
     C --> D[OCR and AI field extraction]
     D --> E[Backend validation]
     E --> F{Issues found or extraction uncertain?}
-    F -->|Yes| G[Accessible multilingual correction guidance or manual review]
+    F -->|Yes| G[Multilingual correction guidance or manual review]
     G --> C
     F -->|No| H[Submit for employee review]
     H --> I{Employee decision}
@@ -154,7 +133,7 @@ flowchart TD
 
 An employee may also review uncertain or flagged applications directly. The correction loop is not a requirement to resolve every issue automatically.
 
-## 10. Technology Stack
+## 9. Technology Stack
 
 | Layer | Proposed technology |
 |---|---|
@@ -166,11 +145,10 @@ An employee may also review uncertain or flagged applications directly. The corr
 | OCR | Tesseract.js or a configured OCR service |
 | AI | Configured LLM API |
 | Internationalisation | i18next, react-i18next |
-| Accessibility | Semantic HTML, CSS, Web Speech API |
-| Testing | Jest, Supertest, axe and manual assistive-technology testing |
+| Testing | Jest, Supertest |
 | Delivery | Git, GitHub, local demonstration |
 
-## 11. Architecture
+## 10. Architecture
 
 ```mermaid
 flowchart LR
@@ -186,9 +164,9 @@ flowchart LR
     L --> API
 ```
 
-Language switching and browser speech run in the frontend. AI credentials remain on the backend. The database stores synthetic customer records, application status, extracted fields, validation issues and employee review history.
+Language switching runs in the frontend. AI credentials remain on the backend. The database stores synthetic customer records, application status, extracted fields, validation issues and employee review history.
 
-## 12. Proposed Repository Structure
+## 11. Proposed Repository Structure
 
 ```text
 bank-onboarding-assistant/
@@ -215,12 +193,14 @@ bank-onboarding-assistant/
 │   └── synthetic-documents/
 ├── docs/
 │   ├── problem.md
-│   └── design.md
+│   ├── design.md
+│   └── progress.md
 ├── .gitignore
+├── package.json
 └── README.md
 ```
 
-## 13. Setup and Run
+## 12. Setup and Run
 
 ### Prerequisites
 
@@ -275,9 +255,7 @@ cd server
 npm test
 ```
 
-These commands, environment variables and paths are proposed and have not been verified against an implemented repository. Update them to match the final code before tagging.
-
-## 14. Testing Strategy
+## 13. Testing Strategy
 
 Automate the core application flow using synthetic fixtures, including at least one negative case. Mock external services in repeatable unit/API tests and separately demonstrate the live AI integration.
 
@@ -293,22 +271,20 @@ Automate the core application flow using synthetic fixtures, including at least 
 | Customer attempts employee approval | Access denied. |
 | Language change | Interface changes without losing entered information. |
 | Translated feedback | Meaning and underlying validation result remain consistent. |
-| Keyboard and screen-reader journey | Core controls and feedback are operable and understandable. |
-| Text enlargement and contrast | Essential content remains visible and usable. |
 
 Record actual test results and distinguish automated tests from manual checks.
 
-## 15. Success Metrics
+## 14. Success Metrics
 
 - Detection accuracy on labelled synthetic missing-document and mismatch cases.
 - Number of false flags and missed issues.
 - Time to identify and correct issues in a simulated manual versus assisted workflow.
 - Number of correction cycles in scripted scenarios.
-- Completion of the core application task using Hindi and keyboard/screen-reader navigation.
+- Completion of the core application task using Hindi language option.
 
 These are evaluation measures, not achieved results. No improvement percentage is claimed before testing.
 
-## 16. Implementation Status
+## 15. Implementation Status
 
 | Feature | Status |
 |---|---|
@@ -319,8 +295,6 @@ These are evaluation measures, not achieved results. No improvement percentage i
 | Deterministic validation | Planned / unverified |
 | Employee dashboard and human approval | Planned / unverified |
 | English/Hindi interface and feedback | Planned / unverified |
-| Keyboard and screen-reader-friendly controls | Planned / unverified |
-| Text-to-speech, text size and contrast | Planned / unverified |
 | Automated core-flow tests | Planned / unverified |
 
 ### Simulated Components
@@ -332,7 +306,7 @@ These are evaluation measures, not achieved results. No improvement percentage i
 
 Before submission, replace each status with Implemented, Simulated or Not Implemented as appropriate. Identify any mocked OCR, AI or translation components explicitly.
 
-## 17. Security and Privacy
+## 16. Security and Privacy
 
 - Use synthetic data only; never upload real PAN, Aadhaar, bank records or personal information.
 - Keep secrets in local environment variables and provide `.env.example` with placeholders.
@@ -342,49 +316,35 @@ Before submission, replace each status with Implemented, Simulated or Not Implem
 - Treat uploaded text and AI responses as untrusted input.
 - Avoid logging document contents or credentials.
 
-Suggested `.gitignore`:
-
-```gitignore
-node_modules/
-.env
-.env.*
-!.env.example
-dist/
-build/
-coverage/
-uploads/
-*.log
-```
-
-## 18. Known Limitations
+## 17. Known Limitations
 
 - No real bank account creation, KYC verification, government database checks or regulatory compliance certification.
 - OCR and LLM extraction can be inaccurate, especially with poor-quality or handwritten documents.
 - Format and consistency checks cannot establish document authenticity.
 - English and Hindi are the proposed initial interface languages; multilingual OCR is not guaranteed.
-- Translation and browser speech quality vary by provider and device.
-- Accessibility features require testing; full accessibility conformance is outside the prototype scope.
+- Translation quality varies by provider.
 - No production security, scalability or performance claims are made.
 
-## 19. Documentation and Git Collaboration
+## 18. Documentation and Git Collaboration
 
 - `docs/problem.md`: focused problem, users, evidence sources, assumptions, hypotheses and validation plan.
-- `docs/design.md`: customer journey, architecture, data model, API design, AI responsibilities, accessibility and failure handling.
+- `docs/design.md`: customer journey, architecture, data model, API design, AI responsibilities and failure handling.
+- `docs/progress.md`: milestone status, changes, tests, and tracking.
 - Each team member commits meaningful work using their own GitHub account.
 - Use feature branches and pull requests; preserve commit history and avoid force-pushing.
 - Create milestone tags according to the hackathon instructions after verifying the repository and tests.
 
-## 20. Hackathon MVP and Future Scope
+## 19. Hackathon MVP and Future Scope
 
-Prioritise one end-to-end savings account application, document extraction, deterministic checks, understandable correction feedback and employee review. Integrate English/Hindi switching and accessible controls into that journey rather than building separate unfinished modules.
+Prioritise one end-to-end savings account application, document extraction, deterministic checks, understandable correction feedback and employee review. Integrate English/Hindi switching into that journey rather than building separate unfinished modules.
 
-Future scope includes additional languages, voice-based assistance, broader document support, production accessibility audits and authorised banking integrations.
+Future scope includes additional languages, voice-based assistance, broader document support, and authorised banking integrations.
 
-## 21. Project Principle
+## 20. Project Principle
 
-**AI assists. Backend rules validate. Accessibility empowers. Bank employees decide.**
+**AI extracts. Backend rules validate. Customers are guided. Bank employees decide.**
 
-## 22. Pre-Submission Checklist
+## 21. Pre-Submission Checklist
 
 - [ ] Verify team details and actual technology stack.
 - [ ] Confirm setup and test commands work from a clean clone.
@@ -393,6 +353,6 @@ Future scope includes additional languages, voice-based assistance, broader docu
 - [ ] Add evidence sources or explicitly label unverified claims.
 - [ ] Complete `docs/problem.md` and `docs/design.md`.
 - [ ] Run automated core-flow tests including a negative case.
-- [ ] Test supported languages and accessibility features.
+- [ ] Test supported languages (English and Hindi).
 - [ ] Confirm synthetic data only and no committed secrets.
 - [ ] Verify individual team commits and required milestone tags.
