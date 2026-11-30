@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const { getConnectionStatus } = require('./config/db');
+const applicationRoutes = require('./routes/applicationRoutes');
 
 const app = express();
 
@@ -10,8 +11,8 @@ app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:3000',
   credentials: true,
 }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
@@ -22,6 +23,9 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Applications API Routes
+app.use('/api/applications', applicationRoutes);
 
 // 404 Handler
 app.use((req, res) => {
